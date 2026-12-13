@@ -1,0 +1,1 @@
+@extends('layouts.app')@section('title','Riwayat Dapur')@section('content')<h1>Riwayat Pesanan</h1><p class="text-muted">Hanya pekerjaan Dapur {{ $k }}.</p>@include('kitchen.history_table')@endsection

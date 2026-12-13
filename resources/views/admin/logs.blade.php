@@ -1,0 +1,5 @@
+@extends('layouts.app')@section('title','Log Aktivitas')@section('content')
+<h1>Log Aktivitas</h1><p class="text-muted">Read-only. Password dan token tidak pernah dicatat.</p>
+<form class="card p-3 mb-3"><div class="d-flex flex-wrap gap-2"><input name="q" class="form-control w-auto" placeholder="Cari aktivitas/pengguna" value="{{ request('q') }}"><input type="date" name="from" class="form-control w-auto" value="{{ request('from') }}" aria-label="Dari"><input type="date" name="to" class="form-control w-auto" value="{{ request('to') }}" aria-label="Sampai"><button class="btn btn-primary">Filter</button></div></form>
+<div class="card p-2 table-responsive"><table class="table table-sm"><thead><tr><th>Waktu (WIB)</th><th>Pengguna</th><th>Role</th><th>Aktivitas</th><th>Objek</th><th>Ringkasan</th></tr></thead><tbody>
+@forelse($logs as $l)<tr><td>{{ $l->created_at->format('d/m/Y H:i') }}</td><td>{{ $l->user_name }}</td><td>{{ $l->role }}</td><td>{{ $l->action }}</td><td>{{ $l->object }}</td><td>{{ $l->summary }}</td></tr>@empty<tr><td colspan="6" class="text-muted">Belum ada log.</td></tr>@endforelse</tbody></table>{{ $logs->links() }}</div>@endsection
